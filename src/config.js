@@ -3,7 +3,7 @@
 const config = {
   // Get your free API key from https://newsapi.org
   // Free tier: 100 requests per day
-  NEWS_API_KEY: 'REDACTED',
+  NEWS_API_KEY: process.env.NODE_ENV === 'development' ? process.env.REACT_APP_NEWS_API_KEY || '' : '',
   
   // News API settings
   NEWS_COUNTRY: 'us', // Country code (us, gb, in, etc.)
@@ -19,7 +19,7 @@ const config = {
   // Steps: 1. Sign up at openweathermap.org
   //        2. Go to API keys section
   //        3. Copy your API key below
-  OPENWEATHER_API_KEY: 'REDACTED', // Free tier API key
+  OPENWEATHER_API_KEY: process.env.NODE_ENV === 'development' ? process.env.REACT_APP_OPENWEATHER_API_KEY || '' : '',
   WEATHER_LOCATION: 'Mumbai, India',
   WEATHER_REFRESH_INTERVAL: 10 * 60 * 1000, // 10 minutes
   
@@ -37,7 +37,7 @@ const config = {
   // - Get API token: https://todoist.com/app/settings/integrations/developer
   // - Mobile app: iOS & Android
   // - Free tier: 300 tasks, 80 projects
-  TODOIST_API_TOKEN: 'REDACTED', // Todoist API token configured
+  TODOIST_API_TOKEN: process.env.NODE_ENV === 'development' ? process.env.REACT_APP_TODOIST_API_TOKEN || '' : '',
   
   // Option 3: MICROSOFT TO-DO (Optional)
   // To set up:
@@ -52,7 +52,7 @@ const config = {
   // Gemini AI API Settings
   // Get your free API key from: https://makersuite.google.com/app/apikey
   // Free tier: 60 requests per minute
-  GEMINI_API_KEY: 'REDACTED', // Replace with your Gemini API key
+  GEMINI_API_KEY: process.env.NODE_ENV === 'development' ? process.env.REACT_APP_GEMINI_API_KEY || '' : '',
 };
 
 export default config;
